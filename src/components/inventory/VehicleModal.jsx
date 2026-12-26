@@ -88,6 +88,7 @@ export default function VehicleModal({ vehicle, onClose }) {
 
       {/* ── Modal Shell ───────────────────────────────────────── */}
       <div
+        className="vehicle-modal-card"
         style={{
           position: 'relative',
           zIndex: 1,
