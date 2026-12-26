@@ -452,7 +452,14 @@ body {
 }
 
 /* ─── Responsive Helpers ─────────────────────────────────────── */
+.mobile-card-arrows {
+  display: none;
+}
+
 @media (max-width: 768px) {
+  .mobile-card-arrows {
+    display: block;
+  }
   html, body {
     overflow-x: hidden;
   }

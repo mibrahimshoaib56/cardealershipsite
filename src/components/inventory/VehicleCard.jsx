@@ -1,12 +1,24 @@
 import { useState } from 'react';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import StatusPill from './StatusPill';
 
 const IS_SOLD = status => status === 'Sold';
 
 export default function VehicleCard({ vehicle, onClick, animIndex }) {
   const [imgLoaded, setImgLoaded] = useState(false);
+  const [imgIndex,  setImgIndex]  = useState(0);
   const sold = IS_SOLD(vehicle.status);
+  const images = vehicle.images?.length ? vehicle.images : [];
+
+  const prevImg = e => {
+    e.stopPropagation();
+    setImgIndex(i => (i - 1 + images.length) % images.length);
+  };
+
+  const nextImg = e => {
+    e.stopPropagation();
+    setImgIndex(i => (i + 1) % images.length);
+  };
 
   return (
     <article
@@ -51,7 +63,7 @@ export default function VehicleCard({ vehicle, onClick, animIndex }) {
         )}
 
         <img
-          src={vehicle.images[0]}
+          src={images[imgIndex] || vehicle.images[0]}
           alt={vehicle.fullName}
           loading="lazy"
           onLoad={() => setImgLoaded(true)}
@@ -76,6 +88,76 @@ export default function VehicleCard({ vehicle, onClick, animIndex }) {
             pointerEvents: 'none',
           }}
         />
+
+        {/* Mobile-only image navigation arrows */}
+        {images.length > 1 && (
+          <div className="mobile-card-arrows">
+            <button
+              type="button"
+              onClick={prevImg}
+              aria-label="Previous image"
+              style={{
+                position: 'absolute',
+                left: '10px',
+                top: '50%',
+                transform: 'translateY(-50%)',
+                width: '34px',
+                height: '34px',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                background: 'rgba(6,6,8,0.72)',
+                border: '1px solid rgba(255,255,255,0.18)',
+                color: '#F2F4F8',
+                cursor: 'pointer',
+                zIndex: 4,
+              }}
+            >
+              <ChevronLeft size={18} strokeWidth={1.75} />
+            </button>
+            <button
+              type="button"
+              onClick={nextImg}
+              aria-label="Next image"
+              style={{
+                position: 'absolute',
+                right: '10px',
+                top: '50%',
+                transform: 'translateY(-50%)',
+                width: '34px',
+                height: '34px',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                background: 'rgba(6,6,8,0.72)',
+                border: '1px solid rgba(255,255,255,0.18)',
+                color: '#F2F4F8',
+                cursor: 'pointer',
+                zIndex: 4,
+              }}
+            >
+              <ChevronRight size={18} strokeWidth={1.75} />
+            </button>
+            <span
+              style={{
+                position: 'absolute',
+                bottom: '10px',
+                right: '12px',
+                fontFamily: 'JetBrains Mono, monospace',
+                fontSize: '10px',
+                letterSpacing: '0.1em',
+                color: 'rgba(242,244,248,0.85)',
+                background: 'rgba(6,6,8,0.7)',
+                padding: '2px 7px',
+                border: '1px solid rgba(255,255,255,0.12)',
+                pointerEvents: 'none',
+                zIndex: 4,
+              }}
+            >
+              {imgIndex + 1} / {images.length}
+            </span>
+          </div>
+        )}
 
         {/* Top-left: Status pill + Featured badge */}
         <div style={{ position: 'absolute', top: '16px', left: '16px', display: 'flex', flexDirection: 'column', gap: '5px' }}>
