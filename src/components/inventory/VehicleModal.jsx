@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
-import { X, MessageCircle, Calendar, ChevronLeft, ChevronRight } from 'lucide-react';
+import { X, Calendar, ChevronLeft, ChevronRight } from 'lucide-react';
 import StatusPill from './StatusPill';
 import FinancingEstimator from './FinancingEstimator';
 
@@ -131,7 +131,7 @@ export default function VehicleModal({ vehicle, onClose }) {
               if (Number.isNaN(startX) || images.length <= 1) return;
               const dx = e.changedTouches[0].clientX - startX;
               if (Math.abs(dx) > 40) {
-                dx < 0 ? nextImg() : prevImg();
+                if (dx < 0) nextImg(); else prevImg();
               }
             }}
           >
@@ -466,6 +466,39 @@ export default function VehicleModal({ vehicle, onClose }) {
             </button>
           </div>
         </div>
+          {/* Mobile Sticky Bottom CTA */}
+          <div className="mobile-modal-cta">
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
+              <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '9px', color: '#8E95A5', letterSpacing: '0.1em', textTransform: 'uppercase' }}>
+                Price
+              </span>
+              <span style={{ fontFamily: 'Montserrat, sans-serif', fontSize: '14px', fontWeight: 700, color: '#F2F4F8' }}>
+                {vehicle.price}
+              </span>
+            </div>
+            <a
+              href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(`Hello Prestige Cars, I would like to book a viewing for the ${vehicle.fullName}.`)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '8px',
+                background: 'var(--accent)',
+                color: '#FFFFFF',
+                padding: '10px 16px',
+                fontFamily: 'Montserrat, sans-serif',
+                fontSize: '10px',
+                fontWeight: 700,
+                letterSpacing: '0.14em',
+                textTransform: 'uppercase',
+                textDecoration: 'none',
+                whiteSpace: 'nowrap',
+              }}
+            >
+              Book Viewing
+            </a>
+          </div>
       </div>
     </div>
   );

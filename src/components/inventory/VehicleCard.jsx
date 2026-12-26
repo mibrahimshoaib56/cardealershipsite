@@ -66,7 +66,7 @@ export default function VehicleCard({ vehicle, onClick, animIndex }) {
         )}
 
         <img
-          src={hovered && images[1] ? images[1] : (images[imgIndex] || vehicle.images[0])}
+          src={images[imgIndex] || vehicle.images[0]}
           alt={vehicle.fullName}
           loading="lazy"
           onLoad={() => setImgLoaded(true)}
@@ -81,6 +81,25 @@ export default function VehicleCard({ vehicle, onClick, animIndex }) {
             opacity: imgLoaded ? 1 : 0,
           }}
         />
+        {images[1] && (
+          <img
+            src={images[1]}
+            alt={`${vehicle.fullName} — alternate view`}
+            loading="lazy"
+            style={{
+              position: 'absolute',
+              inset: 0,
+              width: '100%',
+              height: '100%',
+              objectFit: 'cover',
+              objectPosition: 'center',
+              display: 'block',
+              opacity: hovered ? 1 : 0,
+              transition: 'opacity 400ms cubic-bezier(0.16,1,0.3,1)',
+              pointerEvents: 'none',
+            }}
+          />
+        )}
 
         {/* Bottom gradient vignette */}
         <div

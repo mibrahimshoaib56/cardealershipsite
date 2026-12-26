@@ -462,9 +462,30 @@ body {
   display: none;
 }
 
+.mobile-modal-cta {
+  display: none;
+}
+
 @media (max-width: 768px) {
   .mobile-card-arrows {
     display: block;
+  }
+
+  .mobile-modal-cta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    position: sticky;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 12px 16px;
+    background: rgba(8, 9, 11, 0.96);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    z-index: 20;
   }
   html, body {
     overflow-x: hidden;

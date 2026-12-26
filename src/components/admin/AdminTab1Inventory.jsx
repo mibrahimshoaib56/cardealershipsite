@@ -1,4 +1,4 @@
-import { useState, useRef } from 'react';
+import { useState } from 'react';
 import { Plus, Download, RotateCcw, Pencil, Trash2, ChevronDown, Star, Eye, EyeOff } from 'lucide-react';
 import { ALL_STATUSES, exportAsJSON, exportAsJS } from '../../store/inventoryStore';
 import VehicleFormModal from './VehicleFormModal';
@@ -24,7 +24,11 @@ export default function AdminTab1({ vehicles, store, settings, onUpdateSettings 
   const showSold = settings?.showSoldPublic ?? false;
 
   function handleSave(vehicle) {
-    vehicle.id ? store.updateVehicle(vehicle) : store.addVehicle(vehicle);
+    if (vehicle.id) {
+      store.updateVehicle(vehicle);
+    } else {
+      store.addVehicle(vehicle);
+    }
     setFormTarget(null);
   }
 

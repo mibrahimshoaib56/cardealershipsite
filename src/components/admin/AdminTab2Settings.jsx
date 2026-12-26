@@ -92,7 +92,7 @@ export default function AdminTab2({ settings, onUpdateSettings, onReset }) {
         {local.heroMode === 'video' && (
           <div style={{ marginBottom: '12px' }}>
             <Label>Hero Video URL (MP4 / WebM / YouTube) or Upload File</Label>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', alignItems: 'center' }}>
+            <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
               <input style={{ ...inp, flex: 1 }} placeholder="https://youtube.com/watch?v=... or https://cdn.example.com/hero.mp4" value={local.heroVideoUrl} onChange={setL('heroVideoUrl')}
                 onFocus={e => e.target.style.borderColor='rgba(0,85,255,0.5)'} onBlur={e => e.target.style.borderColor='rgba(255,255,255,0.08)'} />
               <button type="button" onClick={() => videoFileRef.current?.click()}

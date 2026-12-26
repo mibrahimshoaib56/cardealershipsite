@@ -7,7 +7,6 @@ export default function ShowroomSection({ settings }) {
   const wa      = settings?.whatsappNumber || '923018466660';
   const phone1  = settings?.phone1   || '(042) 3636 1414';
   const phone2  = settings?.phone2   || '(042) 3636 1313';
-  const address = settings?.address  || 'Lawrence Road, Lahore, Punjab, Pakistan';
   const hours   = settings?.hours    || 'Monday – Saturday: 11:00 AM – 9:00 PM';
   const hoursNote = settings?.hoursNote || 'Private Sunday viewings by appointment';
 

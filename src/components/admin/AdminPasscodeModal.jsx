@@ -4,10 +4,8 @@ import { X, Lock, Eye, EyeOff } from 'lucide-react';
 /**
  * Admin Passcode Gate
  * ─────────────────────────────────────────────────────────────
- * Default passcode: PRESTIGE2026
- * To change: update the ADMIN_PASSCODE constant below.
+ * Verifies passcode against /api/auth (ADMIN_PASSCODE env var).
  */
-const ADMIN_PASSCODE = 'PRESTIGE2026';
 
 export default function AdminPasscodeModal({ onSuccess, onClose }) {
   const [value,   setValue]   = useState('');
@@ -31,14 +29,22 @@ export default function AdminPasscodeModal({ onSuccess, onClose }) {
     };
   }, [onClose]);
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault();
-    if (value === ADMIN_PASSCODE) {
-      onSuccess();
-    } else {
-      setError('Incorrect passcode. Please try again.');
-      setValue('');
-      inputRef.current?.focus();
+    try {
+      const res = await fetch('/api/auth', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ passcode: value }),
+      });
+      if (res.ok) {
+        onSuccess();
+      } else {
+        setError('Incorrect passcode. Please try again.');
+        setValue('');
+      }
+    } catch {
+      setError('Unable to verify passcode. Please try again.');
     }
   }
 

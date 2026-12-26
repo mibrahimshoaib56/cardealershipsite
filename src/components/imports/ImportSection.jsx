@@ -129,7 +129,6 @@ export default function ImportSection() {
               onMouseEnter={() => setHovered(i)}
               onMouseLeave={() => setHovered(null)}
               style={{
-                background: '#0E0F13',
                 border: `1px solid ${hovered === i ? 'rgba(0,85,255,0.45)' : 'rgba(255,255,255,0.08)'}`,
                 padding: 'clamp(24px,2.5vw,32px)',
                 display: 'flex',

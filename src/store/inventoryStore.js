@@ -71,6 +71,7 @@ export function useInventoryStore() {
   const [vehicles, setVehicles] = useState(() => {
     return loadFromStorage() ?? DEFAULT_INVENTORY;
   });
+  const [loading, setLoading] = useState(true);
 
   /* Hydrate from Neon via /api/inventory on mount */
   useEffect(() => {
@@ -78,7 +79,8 @@ export function useInventoryStore() {
     fetch('/api/inventory')
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
-        if (!active || !Array.isArray(data)) return;
+        if (!active) return;
+        if (!Array.isArray(data)) { setLoading(false); return; }
         if (data.length === 0) {
           // Seed Neon on first run
           fetch('/api/inventory', {
@@ -86,12 +88,14 @@ export function useInventoryStore() {
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(DEFAULT_INVENTORY),
           }).catch(() => {});
+          setLoading(false);
           return;
         }
         setVehicles(data);
         saveToStorage(data);
+        setLoading(false);
       })
-      .catch(() => { /* fallback to localStorage */ });
+      .catch(() => { if (active) setLoading(false); });
     return () => { active = false; };
   }, []);
 
@@ -153,6 +157,7 @@ export function useInventoryStore() {
 
   return {
     vehicles,
+    loading,
     addVehicle,
     updateVehicle,
     deleteVehicle,
