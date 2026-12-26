@@ -121,11 +121,10 @@ export default function Hero({ settings }) {
           allowFullScreen={false}
           style={{
             position: 'absolute',
-            /* Exact 16:9 cover fit without stretching or over-zooming */
-            top: '50%', left: '50%',
-            transform: 'translate(-50%, -50%)',
-            width: 'max(100%, 177.78vh)',
-            height: 'max(56.25vw, 100%)',
+            top: 0,
+            left: 0,
+            width: '100%',
+            height: '100%',
             border: 'none',
             pointerEvents: 'none',
             zIndex: 1,
