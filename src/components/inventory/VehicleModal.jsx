@@ -180,6 +180,8 @@ export default function VehicleModal({ vehicle, onClose }) {
               borderTop: '1px solid rgba(255,255,255,0.06)',
               background: '#080909',
               flexShrink: 0,
+              overflowX: 'auto',
+              WebkitOverflowScrolling: 'touch',
             }}
           >
             {images.map((src, i) => (
