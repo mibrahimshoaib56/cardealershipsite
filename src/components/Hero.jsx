@@ -122,10 +122,10 @@ export default function Hero({ settings }) {
           style={{
             position: 'absolute',
             /* Oversized and shifted down to cover the entire hero section including bottom edge */
-            top: '64%', left: '50%',
+            top: '75%', left: '50%',
             transform: 'translate(-50%, -50%)',
-            width: 'max(125vw, 222vh)',
-            height: 'max(70.3vw, 125vh)',
+            width: 'max(140vw, 249vh)',
+            height: 'max(78.75vw, 140vh)',
             border: 'none',
             pointerEvents: 'none',
             zIndex: 1,
