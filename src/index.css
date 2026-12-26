@@ -478,9 +478,10 @@ body {
 
   .vehicle-modal-card {
     flex-direction: column !important;
-    height: auto !important;
-    max-height: none !important;
+    height: calc(100vh - 24px) !important;
+    max-height: calc(100vh - 24px) !important;
     overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch;
   }
 
   .modal-gallery-col {
