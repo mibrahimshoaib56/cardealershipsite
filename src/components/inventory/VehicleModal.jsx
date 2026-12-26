@@ -122,7 +122,19 @@ export default function VehicleModal({ vehicle, onClose }) {
           className="modal-gallery-col"
         >
           {/* Main Stage */}
-          <div style={{ flex: 1, minHeight: '220px', position: 'relative', overflow: 'hidden' }}>
+          <div
+            style={{ flex: 1, minHeight: '220px', position: 'relative', overflow: 'hidden', touchAction: 'pan-y' }}
+            onTouchStart={e => { e.currentTarget.dataset.touchX = String(e.touches[0].clientX); }}
+            onTouchEnd={e => {
+              const startX = Number(e.currentTarget.dataset.touchX);
+              delete e.currentTarget.dataset.touchX;
+              if (Number.isNaN(startX) || images.length <= 1) return;
+              const dx = e.changedTouches[0].clientX - startX;
+              if (Math.abs(dx) > 40) {
+                dx < 0 ? nextImg() : prevImg();
+              }
+            }}
+          >
             {!imgLoaded && (
               <div style={{ position: 'absolute', inset: 0, background: '#0a0b0e', animation: 'shimmer 1.6s infinite' }} />
             )}
