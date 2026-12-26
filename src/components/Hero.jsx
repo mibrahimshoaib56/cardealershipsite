@@ -104,7 +104,7 @@ export default function Hero({ settings }) {
             width: '116%',
             height: '116%',
             objectFit: 'cover',
-            objectPosition: '65% center',
+            objectPosition: '85% center',
             opacity: videoReady ? 1 : 0,
             transition: 'opacity 1200ms cubic-bezier(0.16,1,0.3,1)',
             zIndex: 1,
