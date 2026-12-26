@@ -149,6 +149,12 @@ body {
   justify-content: flex-end;
 }
 
+.hero-media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
 /* Cinematic backdrop with slow scale drift */
 .hero-backdrop {
   position: absolute;
