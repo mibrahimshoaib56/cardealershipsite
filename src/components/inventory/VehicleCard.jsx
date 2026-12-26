@@ -7,6 +7,7 @@ const IS_SOLD = status => status === 'Sold';
 export default function VehicleCard({ vehicle, onClick, animIndex }) {
   const [imgLoaded, setImgLoaded] = useState(false);
   const [imgIndex,  setImgIndex]  = useState(0);
+  const [hovered,   setHovered]   = useState(false);
   const sold = IS_SOLD(vehicle.status);
   const images = vehicle.images?.length ? vehicle.images : [];
 
@@ -42,6 +43,8 @@ export default function VehicleCard({ vehicle, onClick, animIndex }) {
     >
       {/* ── Image Stage ───────────────────────────────────────── */}
       <div
+        onMouseEnter={() => setHovered(true)}
+        onMouseLeave={() => setHovered(false)}
         style={{
           position: 'relative',
           aspectRatio: '16 / 10',
@@ -63,7 +66,7 @@ export default function VehicleCard({ vehicle, onClick, animIndex }) {
         )}
 
         <img
-          src={images[imgIndex] || vehicle.images[0]}
+          src={hovered && images[1] ? images[1] : (images[imgIndex] || vehicle.images[0])}
           alt={vehicle.fullName}
           loading="lazy"
           onLoad={() => setImgLoaded(true)}
