@@ -476,6 +476,13 @@ body {
     min-height: 46px;
   }
 
+  .vehicle-modal-card {
+    flex-direction: column !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow-y: auto !important;
+  }
+
   .modal-gallery-col {
     flex: none !important;
     width: 100% !important;
