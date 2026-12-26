@@ -21,6 +21,7 @@ export default function AdminTab2({ settings, onUpdateSettings, onReset }) {
   const [saved,    setSaved]    = useState(false);
   const [local,    setLocal]    = useState({ ...settings });
   const imgFileRef = useRef(null);
+  const videoFileRef = useRef(null);
 
   const setL = key => e => setLocal(s => ({ ...s, [key]: e.target.value }));
 
@@ -29,6 +30,15 @@ export default function AdminTab2({ settings, onUpdateSettings, onReset }) {
     if (!file) return;
     const reader = new FileReader();
     reader.onload = ev => setLocal(s => ({ ...s, heroImage: ev.target.result }));
+    reader.readAsDataURL(file);
+    e.target.value = '';
+  }
+
+  function handleVideoFile(e) {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = ev => setLocal(s => ({ ...s, heroVideoUrl: ev.target.result }));
     reader.readAsDataURL(file);
     e.target.value = '';
   }
@@ -81,9 +91,16 @@ export default function AdminTab2({ settings, onUpdateSettings, onReset }) {
         {/* Video URL (only if video mode) */}
         {local.heroMode === 'video' && (
           <div style={{ marginBottom: '12px' }}>
-            <Label>Hero Video URL (MP4 / WebM / YouTube)</Label>
-            <input style={inp} placeholder="https://youtube.com/watch?v=... or https://cdn.example.com/hero.mp4" value={local.heroVideoUrl} onChange={setL('heroVideoUrl')}
-              onFocus={e => e.target.style.borderColor='rgba(0,85,255,0.5)'} onBlur={e => e.target.style.borderColor='rgba(255,255,255,0.08)'} />
+            <Label>Hero Video URL (MP4 / WebM / YouTube) or Upload File</Label>
+            <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+              <input style={{ ...inp, flex: 1 }} placeholder="https://youtube.com/watch?v=... or https://cdn.example.com/hero.mp4" value={local.heroVideoUrl} onChange={setL('heroVideoUrl')}
+                onFocus={e => e.target.style.borderColor='rgba(0,85,255,0.5)'} onBlur={e => e.target.style.borderColor='rgba(255,255,255,0.08)'} />
+              <button type="button" onClick={() => videoFileRef.current?.click()}
+                style={{ display: 'flex', alignItems: 'center', gap: '5px', background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.1)', color: '#8E95A5', padding: '10px 12px', cursor: 'pointer', fontFamily: 'Montserrat, sans-serif', fontSize: '9px', fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', whiteSpace: 'nowrap' }}>
+                <Upload size={11} /> Upload Video
+              </button>
+              <input ref={videoFileRef} type="file" accept="video/mp4,video/webm,video/*" style={{ display: 'none' }} onChange={handleVideoFile} />
+            </div>
           </div>
         )}
 
