@@ -10,7 +10,7 @@ export default {
         hover:       '#15171E',          // Interactive Hover
         primary:     '#F2F4F8',          // Brushed Titanium
         muted:       '#8E95A5',          // Slate Alloy
-        accent:      '#ffbb00',          // Prestige Cobalt
+        accent:      '#FF2800',          // Ferrari Red
 
         // Status tints (used as bg via arbitrary values)
         emerald:     '#34D399',

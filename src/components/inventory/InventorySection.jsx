@@ -63,19 +63,6 @@ export default function InventorySection({ vehicles, settings }) {
 
           {/* ── Section Header ────────────────────────────────── */}
           <div ref={headerRef} className="reveal-on-scroll" style={{ marginBottom: '56px' }}>
-            <p
-              style={{
-                fontFamily: 'JetBrains Mono, monospace',
-                fontSize: '11px',
-                fontWeight: 500,
-                letterSpacing: '0.25em',
-                color: '#0055FF',
-                textTransform: 'uppercase',
-                marginBottom: '14px',
-              }}
-            >
-              01 // The Collection
-            </p>
             <h2
               style={{
                 fontFamily: 'Montserrat, sans-serif',

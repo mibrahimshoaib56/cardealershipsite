@@ -195,9 +195,6 @@ export default function CinemaSection({ videos }) {
 
           {/* Header */}
           <div ref={headerRef} className="reveal-on-scroll" style={{ marginBottom: '56px' }}>
-            <p style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '11px', fontWeight: 500, letterSpacing: '0.25em', color: '#0055FF', textTransform: 'uppercase', marginBottom: '14px' }}>
-              02 // Showroom Cinema
-            </p>
             <h2 style={{
               fontFamily: 'Montserrat, sans-serif', fontWeight: 800,
               fontSize: 'clamp(1.6rem, 3.5vw, 2.75rem)',
