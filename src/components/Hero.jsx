@@ -22,6 +22,7 @@ export default function Hero({ settings }) {
   /* ── Video-layer state ─────────────────────────────────────── */
   const [videoReady, setVideoReady] = useState(false);
   const [videoError, setVideoError] = useState(false);
+  const [ytReady,    setYtReady]    = useState(false);
   const videoRef = useRef(null);
   const mediaRef = useRef(null);
   const cueRef = useRef(null);
@@ -30,6 +31,7 @@ export default function Hero({ settings }) {
   useEffect(() => {
     setVideoReady(false);
     setVideoError(false);
+    setYtReady(false);
   }, [heroVideoUrl]);
 
   /* Backdrop recedes as the hero leaves the viewport. Cue fades after 80px. */
@@ -120,6 +122,7 @@ export default function Hero({ settings }) {
           src={`https://www.youtube-nocookie.com/embed/${ytId}?autoplay=1&mute=1&loop=1&playlist=${ytId}&controls=0&showinfo=0&rel=0&modestbranding=1&playsinline=1&cc_load_policy=0&iv_load_policy=3&disablekb=1`}
           allow="autoplay; encrypted-media"
           allowFullScreen={false}
+          onLoad={() => setTimeout(() => setYtReady(true), 2500)}
           style={{
             position: 'absolute',
             top: 0,
@@ -130,6 +133,8 @@ export default function Hero({ settings }) {
             transformOrigin: 'center',
             border: 'none',
             pointerEvents: 'none',
+            opacity: ytReady ? 1 : 0,
+            transition: 'opacity 800ms cubic-bezier(0.16,1,0.3,1)',
             zIndex: 1,
           }}
         />
