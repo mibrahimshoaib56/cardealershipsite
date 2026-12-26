@@ -121,7 +121,7 @@ export default function VehicleModal({ vehicle, onClose }) {
           className="modal-gallery-col"
         >
           {/* Main Stage */}
-          <div style={{ flex: 1, position: 'relative', overflow: 'hidden' }}>
+          <div style={{ flex: 1, minHeight: '220px', position: 'relative', overflow: 'hidden' }}>
             {!imgLoaded && (
               <div style={{ position: 'absolute', inset: 0, background: '#0a0b0e', animation: 'shimmer 1.6s infinite' }} />
             )}

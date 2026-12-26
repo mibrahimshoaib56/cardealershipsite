@@ -476,6 +476,12 @@ body {
     min-height: 46px;
   }
 
+  .modal-gallery-col {
+    flex: none !important;
+    width: 100% !important;
+    min-height: 260px !important;
+  }
+
   .telemetry-label {
     font-size: 8.5px;
     letter-spacing: 0.12em;
