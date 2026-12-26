@@ -125,6 +125,8 @@ export default function Hero({ settings }) {
             left: 0,
             width: '100vw',
             height: '100vh',
+            transform: 'scaleX(1.15)',
+            transformOrigin: 'center',
             border: 'none',
             pointerEvents: 'none',
             zIndex: 1,
