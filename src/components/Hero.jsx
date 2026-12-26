@@ -116,16 +116,16 @@ export default function Hero({ settings }) {
       {isYT && ytId && (
         <iframe
           title="Hero background video"
-          src={`https://www.youtube-nocookie.com/embed/${ytId}?autoplay=1&mute=1&loop=1&playlist=${ytId}&controls=0&showinfo=0&rel=0&modestbranding=1&playsinline=1`}
+          src={`https://www.youtube-nocookie.com/embed/${ytId}?autoplay=1&mute=1&loop=1&playlist=${ytId}&controls=0&showinfo=0&rel=0&modestbranding=1&playsinline=1&cc_load_policy=0&iv_load_policy=3&disablekb=1`}
           allow="autoplay; encrypted-media"
           allowFullScreen={false}
           style={{
             position: 'absolute',
-            /* Oversized to crop black bars on 16:9 within any aspect ratio */
-            top: '50%', left: '50%',
+            /* Oversized and shifted slightly lower to cover CTA buttons and crop black bars */
+            top: '56%', left: '50%',
             transform: 'translate(-50%, -50%)',
-            width: 'max(100vw, 177.78vh)',
-            height: 'max(56.25vw, 100vh)',
+            width: 'max(112vw, 199vh)',
+            height: 'max(63vw, 112vh)',
             border: 'none',
             pointerEvents: 'none',
             zIndex: 1,
