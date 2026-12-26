@@ -115,6 +115,7 @@ export default function Hero({ settings }) {
       {/* ── Layer 2b: YouTube background iframe ───────────────── */}
       {isYT && ytId && (
         <iframe
+          className="hero-video-iframe"
           title="Hero background video"
           src={`https://www.youtube-nocookie.com/embed/${ytId}?autoplay=1&mute=1&loop=1&playlist=${ytId}&controls=0&showinfo=0&rel=0&modestbranding=1&playsinline=1&cc_load_policy=0&iv_load_policy=3&disablekb=1`}
           allow="autoplay; encrypted-media"

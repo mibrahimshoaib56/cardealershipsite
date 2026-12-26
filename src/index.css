@@ -453,6 +453,29 @@ body {
 
 /* ─── Responsive Helpers ─────────────────────────────────────── */
 @media (max-width: 768px) {
+  html, body {
+    overflow-x: hidden;
+  }
+
+  .hero-video-iframe {
+    top: 50% !important;
+    left: 50% !important;
+    width: max(100vw, 177.78vh) !important;
+    height: max(56.25vw, 100vh) !important;
+    transform: translate(-50%, -50%) !important;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .hero-actions > * {
+    width: 100%;
+    justify-content: center;
+    min-height: 46px;
+  }
+
   .telemetry-label {
     font-size: 8.5px;
     letter-spacing: 0.12em;
