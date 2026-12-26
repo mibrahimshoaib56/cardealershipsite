@@ -100,11 +100,12 @@ export default function Hero({ settings }) {
           onError={() => setVideoError(true)}
           style={{
             position: 'absolute',
-            inset: '-8%',
-            width: '116%',
-            height: '116%',
+            inset: 0,
+            width: '100%',
+            height: '100%',
             objectFit: 'cover',
-            objectPosition: '85% center',
+            objectPosition: 'center',
+            transform: 'scale(1.08)',
             opacity: videoReady ? 1 : 0,
             transition: 'opacity 1200ms cubic-bezier(0.16,1,0.3,1)',
             zIndex: 1,
