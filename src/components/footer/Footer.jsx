@@ -235,7 +235,7 @@ export default function Footer({ onAdminClick }) {
       </div>
 
       {/* ── Bugatti-style Cursor Spotlight Wordmark ───────────── */}
-      <FooterSpotlightWordmark brand={`${brand1} ${brand2}`} />
+      <FooterSpotlightWordmark brand={`${settings?.brandPrimary || 'PRESTIGE'} ${settings?.brandSecondary || 'CARS'}`} />
     </footer>
   );
 }
