@@ -12,11 +12,13 @@ export default function VehicleCard({ vehicle, onClick, animIndex }) {
   const images = vehicle.images?.length ? vehicle.images : [];
 
   const prevImg = e => {
+    e.preventDefault();
     e.stopPropagation();
     setImgIndex(i => (i - 1 + images.length) % images.length);
   };
 
   const nextImg = e => {
+    e.preventDefault();
     e.stopPropagation();
     setImgIndex(i => (i + 1) % images.length);
   };
@@ -94,7 +96,7 @@ export default function VehicleCard({ vehicle, onClick, animIndex }) {
               objectFit: 'cover',
               objectPosition: 'center',
               display: 'block',
-              opacity: hovered ? 1 : 0,
+              opacity: hovered && imgIndex === 0 ? 1 : 0,
               transition: 'opacity 400ms cubic-bezier(0.16,1,0.3,1)',
               pointerEvents: 'none',
             }}
