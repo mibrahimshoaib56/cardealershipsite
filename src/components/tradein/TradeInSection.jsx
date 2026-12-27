@@ -72,13 +72,47 @@ export default function TradeInSection() {
     <section
       id="trade-in"
       style={{
+        position: 'relative',
+        overflow: 'hidden',
         background: '#060608',
         borderTop: '1px solid rgba(255,255,255,0.08)',
         padding: 'clamp(72px,10vw,120px) clamp(24px,6vw,96px)',
       }}
     >
+      {/* Background Image */}
+      <img
+        src="/296gtb.jpeg"
+        alt=""
+        aria-hidden="true"
+        loading="lazy"
+        style={{
+          position: 'absolute',
+          inset: 0,
+          width: '100%',
+          height: '100%',
+          objectFit: 'cover',
+          objectPosition: 'center',
+          opacity: 0.6,
+          zIndex: 0,
+          pointerEvents: 'none',
+        }}
+      />
+      <div
+        aria-hidden="true"
+        style={{
+          position: 'absolute',
+          inset: 0,
+          background:
+            'linear-gradient(180deg, rgba(6,6,8,0.72) 0%, rgba(6,6,8,0.48) 50%, rgba(6,6,8,0.86) 100%)',
+          zIndex: 1,
+          pointerEvents: 'none',
+        }}
+      />
+
       <div
         style={{
+          position: 'relative',
+          zIndex: 2,
           maxWidth: '1400px',
           margin: '0 auto',
           display: 'grid',
