@@ -477,7 +477,7 @@ export default function VehicleModal({ vehicle, onClose }) {
               </span>
             </div>
             <a
-              href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(`Hello Prestige Cars, I would like to book a viewing for the ${vehicle.fullName}.`)}`}
+              href={buildWALink(vehicle)}
               target="_blank"
               rel="noopener noreferrer"
               style={{
