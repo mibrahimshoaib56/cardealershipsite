@@ -92,7 +92,7 @@ export default function TradeInSection() {
           height: '100%',
           objectFit: 'cover',
           objectPosition: 'center',
-          opacity: 0.6,
+          opacity: 0.38,
           zIndex: 0,
           pointerEvents: 'none',
         }}
@@ -103,7 +103,7 @@ export default function TradeInSection() {
           position: 'absolute',
           inset: 0,
           background:
-            'linear-gradient(180deg, rgba(6,6,8,0.72) 0%, rgba(6,6,8,0.48) 50%, rgba(6,6,8,0.86) 100%)',
+            'linear-gradient(180deg, rgba(6,6,8,0.82) 0%, rgba(6,6,8,0.65) 50%, rgba(6,6,8,0.92) 100%)',
           zIndex: 1,
           pointerEvents: 'none',
         }}
@@ -200,7 +200,9 @@ export default function TradeInSection() {
         {/* ── Right: Form Card ─────────────────────────────────── */}
         <div
           style={{
-            background: '#0E0F13',
+            background: 'rgba(10, 11, 15, 0.32)',
+            backdropFilter: 'blur(10px)',
+            WebkitBackdropFilter: 'blur(10px)',
             border: '1px solid rgba(255,255,255,0.08)',
             padding: 'clamp(28px,4vw,40px)',
           }}
