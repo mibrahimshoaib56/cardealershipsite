@@ -192,24 +192,12 @@ export default function ImportSection() {
                 flexDirection: 'column',
                 gap: '14px',
                 transition: 'border-color 350ms cubic-bezier(0.16,1,0.3,1), background 350ms cubic-bezier(0.16,1,0.3,1)',
-                background: hovered === i ? '#0d0f18' : '#0E0F13',
+                background: hovered === i ? 'rgba(13, 15, 24, 0.72)' : 'rgba(10, 11, 15, 0.55)',
+                backdropFilter: 'blur(8px)',
+                WebkitBackdropFilter: 'blur(8px)',
                 cursor: 'default',
               }}
             >
-              {/* Step number */}
-              <span
-                style={{
-                  fontFamily: 'JetBrains Mono, monospace',
-                  fontSize: '11px',
-                  fontWeight: 500,
-                  letterSpacing: '0.18em',
-                  color: hovered === i ? '#0055FF' : '#8E95A5',
-                  transition: 'color 350ms cubic-bezier(0.16,1,0.3,1)',
-                }}
-              >
-                {step.num} //
-              </span>
-
               {/* Cobalt accent line */}
               <div
                 style={{
@@ -254,7 +242,9 @@ export default function ImportSection() {
         {/* ── Quote Request Bar ─────────────────────────────────── */}
         <div
           style={{
-            background: '#0E0F13',
+            background: 'rgba(10, 11, 15, 0.62)',
+            backdropFilter: 'blur(10px)',
+            WebkitBackdropFilter: 'blur(10px)',
             border: '1px solid rgba(255,255,255,0.08)',
             padding: 'clamp(28px,4vw,40px)',
           }}
