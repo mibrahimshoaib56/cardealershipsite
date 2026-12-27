@@ -108,56 +108,57 @@ export default function FlagshipSpotlight({ vehicle, onInspect }) {
               letterSpacing: '0.14em',
               color: '#8E95A5',
               textTransform: 'uppercase',
+              marginBottom: '24px',
             }}
           >
             {vehicle.power && <span>{vehicle.power}</span>}
             {vehicle.zeroToHundred && <span>0–100: {vehicle.zeroToHundred}</span>}
             {vehicle.engine && <span>{vehicle.engine}</span>}
           </div>
-        </div>
 
-        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '14px' }}>
-          <span
-            style={{
-              fontFamily: 'Montserrat, sans-serif',
-              fontSize: '18px',
-              fontWeight: 600,
-              letterSpacing: '0.08em',
-              color: '#F2F4F8',
-            }}
-          >
-            {vehicle.price}
-          </span>
-          <button
-            type="button"
-            onClick={() => onInspect(vehicle)}
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '10px',
-              background: 'transparent',
-              border: '1px solid rgba(255,255,255,0.32)',
-              color: '#F2F4F8',
-              padding: '14px 26px',
-              fontFamily: 'Montserrat, sans-serif',
-              fontSize: '10px',
-              fontWeight: 600,
-              letterSpacing: '0.2em',
-              textTransform: 'uppercase',
-              cursor: 'pointer',
-              transition: 'background 300ms, border-color 300ms',
-            }}
-            onMouseEnter={e => {
-              e.currentTarget.style.background = 'rgba(255,255,255,0.08)';
-              e.currentTarget.style.borderColor = '#F2F4F8';
-            }}
-            onMouseLeave={e => {
-              e.currentTarget.style.background = 'transparent';
-              e.currentTarget.style.borderColor = 'rgba(255,255,255,0.32)';
-            }}
-          >
-            Inspect Flagship <ArrowRight size={14} />
-          </button>
+          <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '20px' }}>
+            <span
+              style={{
+                fontFamily: 'Montserrat, sans-serif',
+                fontSize: '18px',
+                fontWeight: 600,
+                letterSpacing: '0.08em',
+                color: '#F2F4F8',
+              }}
+            >
+              {vehicle.price}
+            </span>
+            <button
+              type="button"
+              onClick={() => onInspect(vehicle)}
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '10px',
+                background: 'transparent',
+                border: '1px solid rgba(255,255,255,0.32)',
+                color: '#F2F4F8',
+                padding: '14px 26px',
+                fontFamily: 'Montserrat, sans-serif',
+                fontSize: '10px',
+                fontWeight: 600,
+                letterSpacing: '0.2em',
+                textTransform: 'uppercase',
+                cursor: 'pointer',
+                transition: 'background 300ms, border-color 300ms',
+              }}
+              onMouseEnter={e => {
+                e.currentTarget.style.background = 'rgba(255,255,255,0.08)';
+                e.currentTarget.style.borderColor = '#F2F4F8';
+              }}
+              onMouseLeave={e => {
+                e.currentTarget.style.background = 'transparent';
+                e.currentTarget.style.borderColor = 'rgba(255,255,255,0.32)';
+              }}
+            >
+              View Vehicle Details <ArrowRight size={14} />
+            </button>
+          </div>
         </div>
       </div>
     </section>

@@ -359,7 +359,7 @@ export default function VehicleCard({ vehicle, onClick, animIndex }) {
             style={{
               fontFamily: 'JetBrains Mono, monospace',
               fontSize: '9px',
-              color: 'rgba(255,255,255,0.22)',
+              color: 'rgba(255,255,255,0.65)',
               letterSpacing: '0.08em',
             }}
           >

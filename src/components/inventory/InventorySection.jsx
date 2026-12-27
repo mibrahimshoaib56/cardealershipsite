@@ -75,7 +75,7 @@ export default function InventorySection({ vehicles, settings }) {
                 maxWidth: '640px',
               }}
             >
-              Current Showroom<br />&amp; Enroute Stock
+              Current Showroom<br />&amp; En Route Stock
             </h2>
           </div>
 
@@ -136,7 +136,7 @@ export default function InventorySection({ vehicles, settings }) {
                         fontFamily: 'JetBrains Mono, monospace',
                         fontSize: '9px',
                         fontWeight: 400,
-                        color: isActive ? '#0055FF' : 'rgba(142,149,165,0.6)',
+                        color: isActive ? '#66A3FF' : 'rgba(255,255,255,0.7)',
                         transition: 'color 300ms',
                       }}
                     >

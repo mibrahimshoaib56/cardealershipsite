@@ -105,7 +105,7 @@ export default function TradeInSection() {
               marginBottom: '28px',
             }}
           >
-            Acquire or Consign<br />Your Vehicle.
+            Sell, Trade, or Consign<br />Your Vehicle.
           </h2>
 
           <div style={{ width: '48px', height: '1px', background: '#0055FF', marginBottom: '28px' }} />
@@ -301,7 +301,7 @@ export default function TradeInSection() {
                 onMouseEnter={e => { e.currentTarget.style.background = '#0044dd'; e.currentTarget.style.boxShadow = '0 0 28px rgba(0,85,255,0.3)'; }}
                 onMouseLeave={e => { e.currentTarget.style.background = '#0055FF'; e.currentTarget.style.boxShadow = 'none'; }}
               >
-                Submit for Valuation
+                Request Valuation via WhatsApp
                 <ArrowRight size={13} strokeWidth={1.5} />
               </button>
 

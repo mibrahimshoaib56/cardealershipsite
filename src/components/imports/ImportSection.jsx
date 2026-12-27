@@ -261,7 +261,7 @@ export default function ImportSection() {
                 marginBottom: '8px',
               }}
             >
-              Landed Cost Estimator
+              Custom Quote Request
             </p>
             <h3
               style={{
