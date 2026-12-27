@@ -14,12 +14,14 @@ export default function VehicleCard({ vehicle, onClick, animIndex }) {
   const prevImg = e => {
     e.preventDefault();
     e.stopPropagation();
+    setHovered(false);
     setImgIndex(i => (i - 1 + images.length) % images.length);
   };
 
   const nextImg = e => {
     e.preventDefault();
     e.stopPropagation();
+    setHovered(false);
     setImgIndex(i => (i + 1) % images.length);
   };
 
@@ -45,7 +47,9 @@ export default function VehicleCard({ vehicle, onClick, animIndex }) {
     >
       {/* ── Image Stage ───────────────────────────────────────── */}
       <div
-        onMouseEnter={() => setHovered(true)}
+        onMouseEnter={() => {
+          if (window.matchMedia('(hover: hover)').matches) setHovered(true);
+        }}
         onMouseLeave={() => setHovered(false)}
         style={{
           position: 'relative',
