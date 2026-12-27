@@ -170,7 +170,7 @@ export default function ImportSection() {
               fontSize: 'clamp(0.9rem, 1.3vw, 1rem)',
               fontWeight: 300,
               lineHeight: 1.7,
-              color: '#8E95A5',
+              color: '#94A3B8',
               maxWidth: '600px',
             }}
           >
@@ -229,7 +229,7 @@ export default function ImportSection() {
                   fontSize: '13px',
                   fontWeight: 300,
                   lineHeight: 1.65,
-                  color: '#8E95A5',
+                  color: '#94A3B8',
                   flex: 1,
                 }}
               >
@@ -312,7 +312,7 @@ export default function ImportSection() {
                           padding: '10px 16px',
                           border: `1px solid ${form.origin === o ? '#0055FF' : 'rgba(255,255,255,0.10)'}`,
                           background: form.origin === o ? 'rgba(0,85,255,0.12)' : 'transparent',
-                          color: form.origin === o ? '#60A5FA' : '#8E95A5',
+                          color: form.origin === o ? '#60A5FA' : '#94A3B8',
                           cursor: 'pointer',
                           transition: 'all 250ms cubic-bezier(0.16,1,0.3,1)',
                         }}
@@ -396,12 +396,12 @@ export default function ImportSection() {
               <p style={{ fontFamily: 'Montserrat, sans-serif', fontSize: '13px', fontWeight: 600, letterSpacing: '0.14em', textTransform: 'uppercase', color: '#F2F4F8', textAlign: 'center' }}>
                 Request Sent via WhatsApp
               </p>
-              <p style={{ fontFamily: 'Plus Jakarta Sans, sans-serif', fontSize: '13px', fontWeight: 300, color: '#8E95A5', textAlign: 'center', maxWidth: '400px', lineHeight: 1.6 }}>
+              <p style={{ fontFamily: 'Plus Jakarta Sans, sans-serif', fontSize: '13px', fontWeight: 300, color: '#94A3B8', textAlign: 'center', maxWidth: '400px', lineHeight: 1.6 }}>
                 Your enquiry has been forwarded. Our sourcing desk typically responds within 2 hours during showroom hours.
               </p>
               <button
                 onClick={() => setSubmitted(false)}
-                style={{ background: 'transparent', border: 'none', fontFamily: 'JetBrains Mono, monospace', fontSize: '10px', letterSpacing: '0.16em', color: '#8E95A5', cursor: 'pointer', marginTop: '4px', textDecoration: 'underline', textDecorationColor: 'rgba(142,149,165,0.3)' }}
+                style={{ background: 'transparent', border: 'none', fontFamily: 'JetBrains Mono, monospace', fontSize: '10px', letterSpacing: '0.16em', color: '#94A3B8', cursor: 'pointer', marginTop: '4px', textDecoration: 'underline', textDecorationColor: 'rgba(142,149,165,0.3)' }}
               >
                 Submit another enquiry
               </button>
@@ -443,7 +443,7 @@ export default function ImportSection() {
 
 function FieldLabel({ children }) {
   return (
-    <p style={{ fontFamily: 'Montserrat, sans-serif', fontSize: '9px', fontWeight: 600, letterSpacing: '0.18em', textTransform: 'uppercase', color: '#8E95A5', marginBottom: '8px' }}>
+    <p style={{ fontFamily: 'Montserrat, sans-serif', fontSize: '9px', fontWeight: 600, letterSpacing: '0.18em', textTransform: 'uppercase', color: '#94A3B8', marginBottom: '8px' }}>
       {children}
     </p>
   );

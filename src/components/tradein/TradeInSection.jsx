@@ -116,7 +116,7 @@ export default function TradeInSection() {
               fontSize: 'clamp(0.875rem, 1.2vw, 0.9375rem)',
               fontWeight: 300,
               lineHeight: 1.75,
-              color: '#8E95A5',
+              color: '#94A3B8',
               marginBottom: '20px',
             }}
           >
@@ -128,7 +128,7 @@ export default function TradeInSection() {
               fontSize: 'clamp(0.875rem, 1.2vw, 0.9375rem)',
               fontWeight: 300,
               lineHeight: 1.75,
-              color: '#8E95A5',
+              color: '#94A3B8',
               marginBottom: '36px',
             }}
           >
@@ -155,7 +155,7 @@ export default function TradeInSection() {
                 >
                   <Check size={10} strokeWidth={2} color="#60A5FA" />
                 </span>
-                <p style={{ fontFamily: 'Plus Jakarta Sans, sans-serif', fontSize: '13px', fontWeight: 300, color: '#8E95A5', lineHeight: 1.6 }}>
+                <p style={{ fontFamily: 'Plus Jakarta Sans, sans-serif', fontSize: '13px', fontWeight: 300, color: '#94A3B8', lineHeight: 1.6 }}>
                   {item}
                 </p>
               </div>
@@ -265,7 +265,7 @@ export default function TradeInSection() {
                       padding: '9px 14px',
                       border: `1px solid ${form.intent === o.value ? '#0055FF' : 'rgba(255,255,255,0.10)'}`,
                       background: form.intent === o.value ? 'rgba(0,85,255,0.12)' : 'transparent',
-                      color: form.intent === o.value ? '#60A5FA' : '#8E95A5',
+                      color: form.intent === o.value ? '#60A5FA' : '#94A3B8',
                       cursor: 'pointer',
                       transition: 'all 250ms cubic-bezier(0.16,1,0.3,1)',
                       flex: '1 1 auto',
@@ -334,12 +334,12 @@ export default function TradeInSection() {
               <p style={{ fontFamily: 'Montserrat, sans-serif', fontSize: '13px', fontWeight: 600, letterSpacing: '0.14em', textTransform: 'uppercase', color: '#F2F4F8', textAlign: 'center' }}>
                 Valuation Request Sent
               </p>
-              <p style={{ fontFamily: 'Plus Jakarta Sans, sans-serif', fontSize: '13px', fontWeight: 300, color: '#8E95A5', textAlign: 'center', maxWidth: '360px', lineHeight: 1.6 }}>
+              <p style={{ fontFamily: 'Plus Jakarta Sans, sans-serif', fontSize: '13px', fontWeight: 300, color: '#94A3B8', textAlign: 'center', maxWidth: '360px', lineHeight: 1.6 }}>
                 Our team will review your submission and respond within 2 business hours with a preliminary valuation.
               </p>
               <button
                 onClick={() => { setSubmitted(false); setForm({ name: '', phone: '', vehicle: '', mileage: '', intent: 'sale' }); }}
-                style={{ background: 'transparent', border: 'none', fontFamily: 'JetBrains Mono, monospace', fontSize: '10px', letterSpacing: '0.16em', color: '#8E95A5', cursor: 'pointer', marginTop: '4px', textDecoration: 'underline', textDecorationColor: 'rgba(142,149,165,0.3)' }}
+                style={{ background: 'transparent', border: 'none', fontFamily: 'JetBrains Mono, monospace', fontSize: '10px', letterSpacing: '0.16em', color: '#94A3B8', cursor: 'pointer', marginTop: '4px', textDecoration: 'underline', textDecorationColor: 'rgba(142,149,165,0.3)' }}
               >
                 Submit another vehicle
               </button>
@@ -361,7 +361,7 @@ export default function TradeInSection() {
 
 function FieldLabel({ children }) {
   return (
-    <p style={{ fontFamily: 'Montserrat, sans-serif', fontSize: '9px', fontWeight: 600, letterSpacing: '0.18em', textTransform: 'uppercase', color: '#8E95A5', marginBottom: '7px' }}>
+    <p style={{ fontFamily: 'Montserrat, sans-serif', fontSize: '9px', fontWeight: 600, letterSpacing: '0.18em', textTransform: 'uppercase', color: '#94A3B8', marginBottom: '7px' }}>
       {children}
     </p>
   );
