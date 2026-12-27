@@ -2,6 +2,7 @@ import { useState } from 'react';
 
 import Navbar              from './components/Navbar';
 import Hero                from './components/Hero';
+import FlagshipSpotlight   from './components/inventory/FlagshipSpotlight';
 import InventorySection    from './components/inventory/InventorySection';
 import CinemaSection       from './components/cinema/CinemaSection';
 import ImportSection       from './components/imports/ImportSection';
@@ -55,6 +56,10 @@ export default function App() {
       <div style={{ background: '#060608', minHeight: '100vh' }}>
         <Navbar settings={settings} />
         <Hero   settings={settings} />
+        <FlagshipSpotlight
+          vehicle={store.vehicles.find(v => v.pinned && v.status !== 'Sold') || store.vehicles.find(v => v.status !== 'Sold')}
+          onInspect={() => document.getElementById('inventory')?.scrollIntoView({ behavior: 'smooth' })}
+        />
         <InventorySection vehicles={store.vehicles} settings={settings} />
         <CinemaSection    videos={videos} />
         <ImportSection />
