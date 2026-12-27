@@ -106,7 +106,7 @@ export default function ImportSection() {
           height: '100%',
           objectFit: 'cover',
           objectPosition: 'center',
-          opacity: 0.45,
+          opacity: 0.65,
           zIndex: 0,
           pointerEvents: 'none',
         }}
@@ -139,7 +139,7 @@ export default function ImportSection() {
           position: 'absolute',
           inset: 0,
           background:
-            'linear-gradient(180deg, rgba(6,6,8,0.82) 0%, rgba(6,6,8,0.62) 50%, rgba(6,6,8,0.92) 100%)',
+            'linear-gradient(180deg, rgba(6,6,8,0.68) 0%, rgba(6,6,8,0.42) 50%, rgba(6,6,8,0.82) 100%)',
           zIndex: 1,
           pointerEvents: 'none',
         }}
