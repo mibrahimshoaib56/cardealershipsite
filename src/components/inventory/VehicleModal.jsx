@@ -64,10 +64,10 @@ export default function VehicleModal({ vehicle, onClose }) {
       style={{
         position: 'fixed',
         inset: 0,
-        zIndex: 500,
+        zIndex: 9999,
         display: 'flex',
         alignItems: 'stretch',
-        opacity: mounted ? 1 : 0,
+        opacity: 1,
         transition: 'opacity 400ms cubic-bezier(0.16,1,0.3,1)',
       }}
       role="dialog"
