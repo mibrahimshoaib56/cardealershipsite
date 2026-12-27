@@ -11,6 +11,7 @@ export default function FlagshipSpotlight({ vehicle, onInspect }) {
 
   return (
     <section
+      className="flagship-spotlight"
       aria-label={`Flagship Spotlight: ${vehicle.fullName}`}
       style={{
         position: 'relative',
@@ -26,6 +27,7 @@ export default function FlagshipSpotlight({ vehicle, onInspect }) {
     >
       {cover && (
         <img
+          className="flagship-spotlight-img"
           src={cover}
           alt={vehicle.fullName}
           loading="lazy"
@@ -37,6 +39,7 @@ export default function FlagshipSpotlight({ vehicle, onInspect }) {
             objectFit: 'cover',
             objectPosition: 'center',
             opacity: 0.72,
+            transition: 'transform 700ms cubic-bezier(0.16, 1, 0.3, 1)',
           }}
         />
       )}

@@ -458,6 +458,14 @@ body {
 }
 
 /* ─── Responsive Helpers ─────────────────────────────────────── */
+.flagship-spotlight:hover .flagship-spotlight-img {
+  transform: scale(1.03);
+}
+
+main > section + section {
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
 .mobile-card-arrows {
   display: none;
 }
@@ -467,7 +475,15 @@ body {
 }
 
 @media (max-width: 768px) {
-  .mobile-card-arrows {
+  .flagship-spotlight:hover .flagship-spotlight-img {
+  transform: scale(1.03);
+}
+
+main > section + section {
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.mobile-card-arrows {
     display: block;
   }
 

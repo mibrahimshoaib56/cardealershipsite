@@ -2,7 +2,9 @@ import { useState } from 'react';
 
 import Navbar              from './components/Navbar';
 import Hero                from './components/Hero';
+import BrandPreloader      from './components/global/BrandPreloader';
 import FlagshipSpotlight   from './components/inventory/FlagshipSpotlight';
+import MarquesStrip        from './components/shared/MarquesStrip';
 import InventorySection    from './components/inventory/InventorySection';
 import CinemaSection       from './components/cinema/CinemaSection';
 import ImportSection       from './components/imports/ImportSection';
@@ -49,6 +51,7 @@ export default function App() {
   return (
     <>
       {/* ── Global chrome ─────────────────────────────────── */}
+      <BrandPreloader brandPrimary={settings?.brandPrimary} brandSecondary={settings?.brandSecondary} />
       <ScrollProgress />
       <VIPConcierge whatsappNumber={settings.whatsappNumber} />
 
@@ -61,6 +64,7 @@ export default function App() {
           onInspect={() => document.getElementById('inventory')?.scrollIntoView({ behavior: 'smooth' })}
         />
         <InventorySection vehicles={store.vehicles} settings={settings} />
+        <MarquesStrip />
         <CinemaSection    videos={videos} />
         <ImportSection />
         <HeritageSection />
