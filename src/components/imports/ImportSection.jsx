@@ -79,16 +79,73 @@ export default function ImportSection() {
     setSubmitted(true);
   }
 
+  const IMPORT_BG_IMAGE = '/rollsroyce.jpeg';
+  const IMPORT_BG_VIDEO = ''; // Add '/import-bg.mp4' here later to switch to video
+
   return (
     <section
       id="imports"
       style={{
+        position: 'relative',
+        overflow: 'hidden',
         background: '#060608',
         borderTop: '1px solid rgba(255,255,255,0.08)',
         padding: 'clamp(72px,10vw,120px) clamp(24px,6vw,96px)',
       }}
     >
-      <div style={{ maxWidth: '1400px', margin: '0 auto' }}>
+      {/* Background Image / Future Video */}
+      <img
+        src={IMPORT_BG_IMAGE}
+        alt=""
+        aria-hidden="true"
+        loading="lazy"
+        style={{
+          position: 'absolute',
+          inset: 0,
+          width: '100%',
+          height: '100%',
+          objectFit: 'cover',
+          objectPosition: 'center',
+          opacity: 0.45,
+          zIndex: 0,
+          pointerEvents: 'none',
+        }}
+      />
+      {IMPORT_BG_VIDEO && (
+        <video
+          autoPlay
+          muted
+          loop
+          playsInline
+          aria-hidden="true"
+          style={{
+            position: 'absolute',
+            inset: 0,
+            width: '100%',
+            height: '100%',
+            objectFit: 'cover',
+            objectPosition: 'center',
+            opacity: 0.5,
+            zIndex: 0,
+            pointerEvents: 'none',
+          }}
+        >
+          <source src={IMPORT_BG_VIDEO} />
+        </video>
+      )}
+      <div
+        aria-hidden="true"
+        style={{
+          position: 'absolute',
+          inset: 0,
+          background:
+            'linear-gradient(180deg, rgba(6,6,8,0.82) 0%, rgba(6,6,8,0.62) 50%, rgba(6,6,8,0.92) 100%)',
+          zIndex: 1,
+          pointerEvents: 'none',
+        }}
+      />
+
+      <div style={{ position: 'relative', zIndex: 2, maxWidth: '1400px', margin: '0 auto' }}>
 
         {/* ── Header ───────────────────────────────────────────── */}
         <div style={{ marginBottom: '64px', maxWidth: '760px' }}>
