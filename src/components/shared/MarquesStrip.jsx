@@ -8,9 +8,11 @@ const MARQUES = [
 ];
 
 /**
- * Minimalist monochrome marques strip.
+ * Minimalist monochrome marques strip with seamless horizontal loop.
  */
 export default function MarquesStrip() {
+  const items = [...MARQUES, ...MARQUES];
+
   return (
     <section
       aria-label="Marques We Source"
@@ -19,23 +21,14 @@ export default function MarquesStrip() {
         background: '#000000',
         borderTop: '1px solid rgba(255,255,255,0.06)',
         borderBottom: '1px solid rgba(255,255,255,0.06)',
-        padding: '28px clamp(24px, 6vw, 64px)',
+        padding: '28px 0',
+        overflow: 'hidden',
       }}
     >
-      <div
-        style={{
-          maxWidth: '1400px',
-          margin: '0 auto',
-          display: 'flex',
-          flexWrap: 'wrap',
-          alignItems: 'center',
-          justifyContent: 'center',
-          gap: '16px 36px',
-        }}
-      >
-        {MARQUES.map((brand) => (
+      <div className="marques-track">
+        {items.map((brand, idx) => (
           <span
-            key={brand}
+            key={`${brand}-${idx}`}
             style={{
               fontFamily: 'JetBrains Mono, monospace',
               fontSize: '11px',
@@ -44,6 +37,7 @@ export default function MarquesStrip() {
               color: 'rgba(242, 244, 248, 0.55)',
               textTransform: 'uppercase',
               whiteSpace: 'nowrap',
+              padding: '0 28px',
             }}
           >
             {brand}

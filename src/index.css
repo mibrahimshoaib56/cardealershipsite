@@ -466,6 +466,21 @@ main > section + section {
   border-top: 1px solid rgba(255, 255, 255, 0.06);
 }
 
+.marques-track {
+  display: flex;
+  width: max-content;
+  animation: marquesScroll 24s linear infinite;
+}
+
+.marques-track:hover {
+  animation-play-state: paused;
+}
+
+@keyframes marquesScroll {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
 .mobile-card-arrows {
   display: none;
 }
@@ -481,6 +496,21 @@ main > section + section {
 
 main > section + section {
   border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.marques-track {
+  display: flex;
+  width: max-content;
+  animation: marquesScroll 24s linear infinite;
+}
+
+.marques-track:hover {
+  animation-play-state: paused;
+}
+
+@keyframes marquesScroll {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
 }
 
 .mobile-card-arrows {
