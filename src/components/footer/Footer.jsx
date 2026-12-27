@@ -244,8 +244,8 @@ function FooterSpotlightWordmark({ brand }) {
   const [pos, setPos] = useState({ x: 0, y: 0, active: false });
 
   const mask = pos.active
-    ? `radial-gradient(220px circle at ${pos.x}px ${pos.y}px, rgba(0,0,0,1) 0%, rgba(0,0,0,0.45) 45%, rgba(0,0,0,0) 78%)`
-    : 'radial-gradient(220px circle at 50% 50%, rgba(0,0,0,0) 0%, rgba(0,0,0,0) 100%)';
+    ? `radial-gradient(320px circle at ${pos.x}px ${pos.y}px, rgba(0,0,0,1) 0%, rgba(0,0,0,0.6) 50%, rgba(0,0,0,0) 82%)`
+    : 'radial-gradient(320px circle at 50% 50%, rgba(0,0,0,0) 0%, rgba(0,0,0,0) 100%)';
 
   return (
     <div
@@ -268,12 +268,12 @@ function FooterSpotlightWordmark({ brand }) {
         style={{
           fontFamily: 'Montserrat, sans-serif',
           fontWeight: 800,
-          fontSize: 'clamp(2.8rem, 10.5vw, 10.5rem)',
-          letterSpacing: '0.08em',
+          fontSize: 'clamp(2.4rem, 8.8vw, 8.8rem)',
+          letterSpacing: '0.06em',
           lineHeight: 0.88,
           textTransform: 'uppercase',
-          textAlign: 'center',
-          color: 'rgba(242, 244, 248, 0.22)',
+          textAlign: 'left',
+          color: 'rgba(242, 244, 248, 0.34)',
           whiteSpace: 'nowrap',
           opacity: pos.active ? 1 : 0,
           transition: 'opacity 300ms ease',

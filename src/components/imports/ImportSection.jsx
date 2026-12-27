@@ -192,7 +192,7 @@ export default function ImportSection() {
                 flexDirection: 'column',
                 gap: '14px',
                 transition: 'border-color 350ms cubic-bezier(0.16,1,0.3,1), background 350ms cubic-bezier(0.16,1,0.3,1)',
-                background: hovered === i ? 'rgba(13, 15, 24, 0.72)' : 'rgba(10, 11, 15, 0.55)',
+                background: hovered === i ? 'rgba(13, 15, 24, 0.48)' : 'rgba(10, 11, 15, 0.32)',
                 backdropFilter: 'blur(8px)',
                 WebkitBackdropFilter: 'blur(8px)',
                 cursor: 'default',
@@ -242,7 +242,7 @@ export default function ImportSection() {
         {/* ── Quote Request Bar ─────────────────────────────────── */}
         <div
           style={{
-            background: 'rgba(10, 11, 15, 0.62)',
+            background: 'rgba(10, 11, 15, 0.38)',
             backdropFilter: 'blur(10px)',
             WebkitBackdropFilter: 'blur(10px)',
             border: '1px solid rgba(255,255,255,0.08)',
