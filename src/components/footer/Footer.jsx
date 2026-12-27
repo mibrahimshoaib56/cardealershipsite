@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { ArrowUp } from 'lucide-react';
 
 const NAV_LINKS = [
@@ -232,6 +233,57 @@ export default function Footer({ onAdminClick }) {
           </div>
         </div>
       </div>
+
+      {/* ── Bugatti-style Cursor Spotlight Wordmark ───────────── */}
+      <FooterSpotlightWordmark brand={`${brand1} ${brand2}`} />
     </footer>
+  );
+}
+
+function FooterSpotlightWordmark({ brand }) {
+  const [pos, setPos] = useState({ x: 0, y: 0, active: false });
+
+  const mask = pos.active
+    ? `radial-gradient(220px circle at ${pos.x}px ${pos.y}px, rgba(0,0,0,1) 0%, rgba(0,0,0,0.45) 45%, rgba(0,0,0,0) 78%)`
+    : 'radial-gradient(220px circle at 50% 50%, rgba(0,0,0,0) 0%, rgba(0,0,0,0) 100%)';
+
+  return (
+    <div
+      onMouseMove={e => {
+        const rect = e.currentTarget.getBoundingClientRect();
+        setPos({ x: e.clientX - rect.left, y: e.clientY - rect.top, active: true });
+      }}
+      onMouseLeave={() => setPos(p => ({ ...p, active: false }))}
+      style={{
+        position: 'relative',
+        width: '100%',
+        overflow: 'hidden',
+        padding: 'clamp(28px, 4vw, 56px) clamp(16px, 4vw, 48px) 0',
+        userSelect: 'none',
+        cursor: 'default',
+      }}
+    >
+      <div
+        aria-hidden="true"
+        style={{
+          fontFamily: 'Montserrat, sans-serif',
+          fontWeight: 800,
+          fontSize: 'clamp(2.8rem, 10.5vw, 10.5rem)',
+          letterSpacing: '0.08em',
+          lineHeight: 0.88,
+          textTransform: 'uppercase',
+          textAlign: 'center',
+          color: 'rgba(242, 244, 248, 0.22)',
+          whiteSpace: 'nowrap',
+          opacity: pos.active ? 1 : 0,
+          transition: 'opacity 300ms ease',
+          WebkitMaskImage: mask,
+          maskImage: mask,
+          pointerEvents: 'none',
+        }}
+      >
+        {brand}
+      </div>
+    </div>
   );
 }
