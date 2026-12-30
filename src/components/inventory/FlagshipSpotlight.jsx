@@ -48,13 +48,13 @@ export default function FlagshipSpotlight({ vehicle, onInspect }) {
             style={{
               position: 'absolute',
               left: '50%',
-              bottom: '-18%',
+              bottom: '-30%',
               transform: 'translateX(-50%) perspective(700px) rotateX(78deg)',
               width: 'min(78vw, 820px)',
               height: 'min(78vw, 820px)',
               borderRadius: '50%',
-              border: '1px solid rgba(255,255,255,0.08)',
-              boxShadow: 'inset 0 0 60px rgba(255,255,255,0.03)',
+              border: '1px solid rgba(139, 0, 0, 0.45)',
+              boxShadow: 'inset 0 0 70px rgba(139, 0, 0, 0.12)',
               pointerEvents: 'none',
               zIndex: 1,
             }}
