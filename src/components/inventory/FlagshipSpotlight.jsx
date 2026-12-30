@@ -38,17 +38,19 @@ export default function FlagshipSpotlight({ vehicle, onInspect }) {
             position: 'absolute',
             inset: 0,
             zIndex: 3,
-            background: 'radial-gradient(circle at 50% 45%, #14161d 0%, #000000 75%)',
+            background:
+              'radial-gradient(ellipse 65% 40% at 50% 68%, rgba(255,255,255,0.07) 0%, rgba(20,22,29,0.55) 45%, #000000 82%)',
           }}
         >
           <model-viewer
             src="/2021_mercedes-benz_s-class_maybach.glb"
+            poster={cover}
             alt={`${vehicle.fullName} 3D Model`}
             camera-controls
             auto-rotate
             auto-rotate-delay="1000"
             rotation-per-second="12deg"
-            camera-orbit="90deg 78deg 105%"
+            camera-orbit="90deg 78deg 78%"
             environment-image="neutral"
             shadow-intensity="1.4"
             shadow-softness="0.8"
