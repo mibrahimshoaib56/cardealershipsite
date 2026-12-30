@@ -1,10 +1,14 @@
-import { ArrowRight } from 'lucide-react';
+import { useState } from 'react';
+import { ArrowRight, Box, X } from 'lucide-react';
+import '@google/model-viewer';
 
 /**
  * Bugatti-inspired full-bleed Flagship Spotlight band.
- * Showcases the pinned (or first available) vehicle with edge-to-edge photography.
+ * Showcases the pinned (or first available) vehicle with edge-to-edge photography
+ * and an interactive 3D model viewer on click.
  */
 export default function FlagshipSpotlight({ vehicle, onInspect }) {
+  const [show3D, setShow3D] = useState(false);
   if (!vehicle) return null;
 
   const cover = vehicle.images?.[0];
@@ -13,6 +17,7 @@ export default function FlagshipSpotlight({ vehicle, onInspect }) {
     <section
       className="flagship-spotlight"
       aria-label={`Flagship Spotlight: ${vehicle.fullName}`}
+      onClick={() => { if (!show3D) setShow3D(true); }}
       style={{
         position: 'relative',
         width: '100%',
@@ -23,25 +28,74 @@ export default function FlagshipSpotlight({ vehicle, onInspect }) {
         background: '#000000',
         borderTop: '1px solid rgba(255,255,255,0.06)',
         borderBottom: '1px solid rgba(255,255,255,0.06)',
+        cursor: show3D ? 'grab' : 'pointer',
       }}
     >
-      {cover && (
-        <img
-          className="flagship-spotlight-img"
-          src={cover}
-          alt={vehicle.fullName}
-          loading="lazy"
+      {show3D ? (
+        <div
+          onClick={e => e.stopPropagation()}
           style={{
             position: 'absolute',
             inset: 0,
-            width: '100%',
-            height: '100%',
-            objectFit: 'cover',
-            objectPosition: 'center',
-            opacity: 0.72,
-            transition: 'transform 700ms cubic-bezier(0.16, 1, 0.3, 1)',
+            zIndex: 3,
+            background: 'radial-gradient(circle at 50% 45%, #14161d 0%, #000000 75%)',
           }}
-        />
+        >
+          <model-viewer
+            src="/2021_mercedes-benz_s-class_maybach.glb"
+            alt={`${vehicle.fullName} 3D Model`}
+            camera-controls
+            auto-rotate
+            shadow-intensity="1.2"
+            exposure="1.05"
+            style={{ width: '100%', height: '100%', outline: 'none' }}
+          />
+          <button
+            type="button"
+            onClick={() => setShow3D(false)}
+            aria-label="Exit 3D View"
+            style={{
+              position: 'absolute',
+              top: '24px',
+              right: '24px',
+              zIndex: 10,
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '8px',
+              background: 'rgba(6,6,8,0.8)',
+              border: '1px solid rgba(255,255,255,0.22)',
+              color: '#F2F4F8',
+              padding: '10px 16px',
+              fontFamily: 'JetBrains Mono, monospace',
+              fontSize: '10px',
+              letterSpacing: '0.16em',
+              textTransform: 'uppercase',
+              cursor: 'pointer',
+              backdropFilter: 'blur(8px)',
+            }}
+          >
+            <X size={13} /> Exit 3D
+          </button>
+        </div>
+      ) : (
+        cover && (
+          <img
+            className="flagship-spotlight-img"
+            src={cover}
+            alt={vehicle.fullName}
+            loading="lazy"
+            style={{
+              position: 'absolute',
+              inset: 0,
+              width: '100%',
+              height: '100%',
+              objectFit: 'cover',
+              objectPosition: 'center',
+              opacity: 0.72,
+              transition: 'transform 700ms cubic-bezier(0.16, 1, 0.3, 1)',
+            }}
+          />
+        )
       )}
 
       {/* Multi-stop cinematic vignette */}
@@ -130,7 +184,7 @@ export default function FlagshipSpotlight({ vehicle, onInspect }) {
             </span>
             <button
               type="button"
-              onClick={() => onInspect(vehicle)}
+              onClick={e => { e.stopPropagation(); onInspect(vehicle); }}
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
@@ -158,6 +212,29 @@ export default function FlagshipSpotlight({ vehicle, onInspect }) {
             >
               View Vehicle Details <ArrowRight size={14} />
             </button>
+            {!show3D && (
+              <button
+                type="button"
+                onClick={e => { e.stopPropagation(); setShow3D(true); }}
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '8px',
+                  background: 'rgba(255,255,255,0.06)',
+                  border: '1px solid rgba(255,255,255,0.22)',
+                  color: '#F2F4F8',
+                  padding: '14px 22px',
+                  fontFamily: 'JetBrains Mono, monospace',
+                  fontSize: '10px',
+                  fontWeight: 500,
+                  letterSpacing: '0.18em',
+                  textTransform: 'uppercase',
+                  cursor: 'pointer',
+                }}
+              >
+                <Box size={14} /> 3D View
+              </button>
+            )}
           </div>
         </div>
       </div>
