@@ -38,31 +38,29 @@ export default function FlagshipSpotlight({ vehicle, onInspect }) {
             position: 'absolute',
             inset: 0,
             zIndex: 3,
-            background: '#000000',
+            background: 'radial-gradient(circle at 50% 45%, #11131a 0%, #000000 78%)',
             overflow: 'hidden',
           }}
         >
-          {cover && (
-            <img
-              src={cover}
-              alt=""
-              aria-hidden="true"
-              style={{
-                position: 'absolute',
-                inset: 0,
-                width: '100%',
-                height: '100%',
-                objectFit: 'cover',
-                objectPosition: 'center',
-                filter: 'blur(28px) brightness(0.45)',
-                transform: 'scale(1.12)',
-                pointerEvents: 'none',
-              }}
-            />
-          )}
+          {/* Subtle Showroom Turntable Ring */}
+          <div
+            aria-hidden="true"
+            style={{
+              position: 'absolute',
+              left: '50%',
+              bottom: '10%',
+              transform: 'translateX(-50%) perspective(600px) rotateX(72deg)',
+              width: 'min(72vw, 760px)',
+              height: 'min(72vw, 760px)',
+              borderRadius: '50%',
+              border: '1px solid rgba(255,255,255,0.06)',
+              boxShadow: 'inset 0 0 60px rgba(255,255,255,0.03)',
+              pointerEvents: 'none',
+              zIndex: 1,
+            }}
+          />
           <model-viewer
             src="/2021_mercedes-benz_s-class_maybach.glb"
-            poster={cover}
             alt={`${vehicle.fullName} 3D Model`}
             camera-controls
             auto-rotate
@@ -73,7 +71,7 @@ export default function FlagshipSpotlight({ vehicle, onInspect }) {
             shadow-intensity="1.4"
             shadow-softness="0.8"
             exposure="1.15"
-            style={{ width: '100%', height: '100%', outline: 'none' }}
+            style={{ position: 'relative', zIndex: 2, width: '100%', height: '100%', outline: 'none' }}
           />
           <button
             type="button"
