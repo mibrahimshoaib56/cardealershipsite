@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { ArrowRight, Box, X } from 'lucide-react';
 import '@google/model-viewer';
 
@@ -9,6 +9,32 @@ import '@google/model-viewer';
  */
 export default function FlagshipSpotlight({ vehicle, onInspect }) {
   const [show3D, setShow3D] = useState(false);
+  const [loadPct, setLoadPct] = useState(0);
+  const [modelLoaded, setModelLoaded] = useState(false);
+  const viewerRef = useRef(null);
+
+  useEffect(() => {
+    const el = viewerRef.current;
+    if (!show3D || !el) return;
+
+    const onProgress = e => {
+      const pct = Math.round((e.detail?.totalProgress ?? 0) * 100);
+      setLoadPct(pct);
+      if (pct >= 100) setModelLoaded(true);
+    };
+    const onLoad = () => {
+      setLoadPct(100);
+      setModelLoaded(true);
+    };
+
+    el.addEventListener('progress', onProgress);
+    el.addEventListener('load', onLoad);
+    return () => {
+      el.removeEventListener('progress', onProgress);
+      el.removeEventListener('load', onLoad);
+    };
+  }, [show3D]);
+
   if (!vehicle) return null;
 
   const cover = vehicle.images?.[0];
@@ -60,6 +86,7 @@ export default function FlagshipSpotlight({ vehicle, onInspect }) {
             }}
           />
           <model-viewer
+            ref={viewerRef}
             src="/2021_mercedes-benz_s-class_maybach.glb"
             alt={`${vehicle.fullName} 3D Model`}
             camera-controls
@@ -73,6 +100,76 @@ export default function FlagshipSpotlight({ vehicle, onInspect }) {
             exposure="1.15"
             style={{ position: 'relative', zIndex: 2, width: '100%', height: '100%', outline: 'none' }}
           />
+          {/* Luxury Studio Shimmer & Percentage Loader */}
+          <div
+            aria-hidden={modelLoaded}
+            style={{
+              position: 'absolute',
+              inset: 0,
+              zIndex: 8,
+              background: '#0a0b0e',
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: '14px',
+              overflow: 'hidden',
+              opacity: modelLoaded ? 0 : 1,
+              pointerEvents: modelLoaded ? 'none' : 'auto',
+              transition: 'opacity 0.6s ease',
+            }}
+          >
+            <div
+              style={{
+                position: 'absolute',
+                inset: 0,
+                background:
+                  'linear-gradient(115deg, rgba(255,255,255,0) 25%, rgba(255,255,255,0.06) 50%, rgba(255,255,255,0) 75%)',
+                animation: 'studioShimmer 2.5s infinite linear',
+                pointerEvents: 'none',
+              }}
+            />
+            <span
+              style={{
+                fontFamily: 'Montserrat, sans-serif',
+                fontSize: '13px',
+                fontWeight: 600,
+                letterSpacing: '0.36em',
+                textTransform: 'uppercase',
+                color: '#F2F4F8',
+              }}
+            >
+              PRESTIGE 3D
+            </span>
+            <span
+              style={{
+                fontFamily: 'JetBrains Mono, monospace',
+                fontSize: '12px',
+                letterSpacing: '0.16em',
+                color: '#8E95A5',
+                fontVariantNumeric: 'tabular-nums',
+              }}
+            >
+              {loadPct}%
+            </span>
+            <div
+              style={{
+                width: '180px',
+                height: '2px',
+                background: 'rgba(255,255,255,0.1)',
+                overflow: 'hidden',
+              }}
+            >
+              <div
+                style={{
+                  width: `${loadPct}%`,
+                  height: '100%',
+                  background: '#8B0000',
+                  transition: 'width 180ms ease-out',
+                }}
+              />
+            </div>
+          </div>
           <button
             type="button"
             onClick={() => setShow3D(false)}
