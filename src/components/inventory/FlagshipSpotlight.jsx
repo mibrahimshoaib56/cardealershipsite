@@ -32,6 +32,9 @@ export default function FlagshipSpotlight({ vehicle, onInspect }) {
         clearTimeout(resetTimer);
         resetTimer = setTimeout(() => {
           el.cameraOrbit = '90deg 78deg 78%';
+          el.cameraTarget = 'auto';
+          el.fieldOfView = 'auto';
+          el.resetTurntableRotation?.();
         }, 1500);
       }
     };
