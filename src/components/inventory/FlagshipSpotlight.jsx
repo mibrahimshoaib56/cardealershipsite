@@ -20,7 +20,6 @@ export default function FlagshipSpotlight({ vehicle, onInspect }) {
     const onProgress = e => {
       const pct = Math.round((e.detail?.totalProgress ?? 0) * 100);
       setLoadPct(pct);
-      if (pct >= 100) setModelLoaded(true);
     };
     const onLoad = () => {
       setLoadPct(100);
