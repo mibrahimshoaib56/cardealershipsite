@@ -38,10 +38,28 @@ export default function FlagshipSpotlight({ vehicle, onInspect }) {
             position: 'absolute',
             inset: 0,
             zIndex: 3,
-            background:
-              'radial-gradient(ellipse 65% 40% at 50% 68%, rgba(255,255,255,0.07) 0%, rgba(20,22,29,0.55) 45%, #000000 82%)',
+            background: '#000000',
+            overflow: 'hidden',
           }}
         >
+          {cover && (
+            <img
+              src={cover}
+              alt=""
+              aria-hidden="true"
+              style={{
+                position: 'absolute',
+                inset: 0,
+                width: '100%',
+                height: '100%',
+                objectFit: 'cover',
+                objectPosition: 'center',
+                filter: 'blur(28px) brightness(0.45)',
+                transform: 'scale(1.12)',
+                pointerEvents: 'none',
+              }}
+            />
+          )}
           <model-viewer
             src="/2021_mercedes-benz_s-class_maybach.glb"
             poster={cover}
