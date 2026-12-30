@@ -26,11 +26,24 @@ export default function FlagshipSpotlight({ vehicle, onInspect }) {
       setModelLoaded(true);
     };
 
+    let resetTimer = null;
+    const onCameraChange = e => {
+      if (e.detail?.source === 'user-interaction') {
+        clearTimeout(resetTimer);
+        resetTimer = setTimeout(() => {
+          el.cameraOrbit = '90deg 78deg 78%';
+        }, 1500);
+      }
+    };
+
     el.addEventListener('progress', onProgress);
     el.addEventListener('load', onLoad);
+    el.addEventListener('camera-change', onCameraChange);
     return () => {
+      clearTimeout(resetTimer);
       el.removeEventListener('progress', onProgress);
       el.removeEventListener('load', onLoad);
+      el.removeEventListener('camera-change', onCameraChange);
     };
   }, [show3D]);
 
@@ -93,6 +106,7 @@ export default function FlagshipSpotlight({ vehicle, onInspect }) {
             auto-rotate-delay="1000"
             rotation-per-second="12deg"
             camera-orbit="90deg 78deg 78%"
+            interpolation-decay="120"
             environment-image="neutral"
             shadow-intensity="1.4"
             shadow-softness="0.8"
