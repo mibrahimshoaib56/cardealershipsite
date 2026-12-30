@@ -46,8 +46,13 @@ export default function FlagshipSpotlight({ vehicle, onInspect }) {
             alt={`${vehicle.fullName} 3D Model`}
             camera-controls
             auto-rotate
-            shadow-intensity="1.2"
-            exposure="1.05"
+            auto-rotate-delay="1000"
+            rotation-per-second="12deg"
+            camera-orbit="90deg 78deg 105%"
+            environment-image="neutral"
+            shadow-intensity="1.4"
+            shadow-softness="0.8"
+            exposure="1.15"
             style={{ width: '100%', height: '100%', outline: 'none' }}
           />
           <button
