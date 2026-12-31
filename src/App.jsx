@@ -3,6 +3,7 @@ import { useState } from 'react';
 import Navbar              from './components/Navbar';
 import Hero                from './components/Hero';
 import BrandPreloader      from './components/global/BrandPreloader';
+import CustomCursor        from './components/global/CustomCursor';
 import FlagshipSpotlight   from './components/inventory/FlagshipSpotlight';
 import MarquesStrip        from './components/shared/MarquesStrip';
 import InventorySection    from './components/inventory/InventorySection';
@@ -52,6 +53,7 @@ export default function App() {
     <>
       {/* ── Global chrome ─────────────────────────────────── */}
       <BrandPreloader brandPrimary={settings?.brandPrimary} brandSecondary={settings?.brandSecondary} />
+      <CustomCursor />
       <ScrollProgress />
       <VIPConcierge whatsappNumber={settings.whatsappNumber} />
 
