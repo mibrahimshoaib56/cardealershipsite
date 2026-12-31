@@ -34,7 +34,6 @@ export default function FlagshipSpotlight({ vehicle, onInspect }) {
           el.cameraOrbit = '90deg 78deg 78%';
           el.cameraTarget = 'auto';
           el.fieldOfView = 'auto';
-          el.resetTurntableRotation?.();
         }, 1500);
       }
     };
@@ -109,7 +108,7 @@ export default function FlagshipSpotlight({ vehicle, onInspect }) {
             auto-rotate-delay="1000"
             rotation-per-second="12deg"
             camera-orbit="90deg 78deg 78%"
-            interpolation-decay="120"
+            interpolation-decay="300"
             environment-image="neutral"
             shadow-intensity="1.4"
             shadow-softness="0.8"
