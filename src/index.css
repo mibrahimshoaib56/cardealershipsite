@@ -527,6 +527,13 @@ main > section + section {
 }
 
 @media (max-width: 768px) {
+  .flagship-spotlight {
+    min-height: 62vh !important;
+  }
+
+  .flagship-spotlight model-viewer {
+    touch-action: none;
+  }
   .flagship-spotlight:hover .flagship-spotlight-img {
   transform: scale(1.03);
 }
