@@ -16,21 +16,21 @@ export default function CustomCursor() {
     setEnabled(true);
     document.body.classList.add('custom-cursor-on');
 
-    let mx = -100;
-    let my = -100;
-    let rx = -100;
-    let ry = -100;
-    let hovering = false;
-    let rafId = 0;
-
     const onMove = e => {
-      mx = e.clientX;
-      my = e.clientY;
+      const mx = e.clientX;
+      const my = e.clientY;
+      const target = e.target?.closest?.('a, button, [role="button"], input, select, textarea, model-viewer');
+      const hovering = Boolean(target);
+
       if (dotRef.current) {
         dotRef.current.style.transform = `translate3d(${mx}px, ${my}px, 0) translate(-50%, -50%)`;
       }
-      const target = e.target?.closest?.('a, button, [role="button"], input, select, textarea, model-viewer');
-      hovering = Boolean(target);
+      if (ringRef.current) {
+        const scale = hovering ? 1.35 : 1;
+        const rot = hovering ? 45 : 0;
+        ringRef.current.style.transform = `translate3d(${mx}px, ${my}px, 0) translate(-50%, -50%) scale(${scale}) rotate(${rot}deg)`;
+        ringRef.current.style.borderColor = hovering ? '#8B0000' : 'rgba(255,255,255,0.45)';
+      }
     };
 
     const onDown = e => {
@@ -43,27 +43,13 @@ export default function CustomCursor() {
       r.classList.add('active');
     };
 
-    const tick = () => {
-      rx += (mx - rx) * 0.22;
-      ry += (my - ry) * 0.22;
-      if (ringRef.current) {
-        const scale = hovering ? 1.35 : 1;
-        const rot = hovering ? 45 : 0;
-        ringRef.current.style.transform = `translate3d(${rx}px, ${ry}px, 0) translate(-50%, -50%) scale(${scale}) rotate(${rot}deg)`;
-        ringRef.current.style.borderColor = hovering ? '#8B0000' : 'rgba(255,255,255,0.45)';
-      }
-      rafId = requestAnimationFrame(tick);
-    };
-
     window.addEventListener('mousemove', onMove, { passive: true });
     window.addEventListener('mousedown', onDown, { passive: true });
-    rafId = requestAnimationFrame(tick);
 
     return () => {
       document.body.classList.remove('custom-cursor-on');
       window.removeEventListener('mousemove', onMove);
       window.removeEventListener('mousedown', onDown);
-      cancelAnimationFrame(rafId);
     };
   }, []);
 
